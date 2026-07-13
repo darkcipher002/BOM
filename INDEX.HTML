@@ -3,1375 +3,1250 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoSmart Ltd - Sustainable Management Presentation</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Sunrise Tea Company — Principles of Management Case Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        tea: {
+                            50: '#f0f7ee',
+                            100: '#d9ebd4',
+                            200: '#b5d7ab',
+                            300: '#88bd79',
+                            400: '#5ea04e',
+                            500: '#3d8432',
+                            600: '#2d6a25',
+                            700: '#24541f',
+                            800: '#1f431b',
+                            900: '#1a3818',
+                        },
+                        earth: {
+                            50: '#faf6f0',
+                            100: '#f0e6d6',
+                            200: '#e0cdb3',
+                            300: '#ccad89',
+                            400: '#b8926b',
+                            500: '#a67c52',
+                            600: '#8c6543',
+                            700: '#6f4f36',
+                            800: '#5c4230',
+                            900: '#4d3729',
+                        },
+                        gold: {
+                            400: '#d4a843',
+                            500: '#c49a3a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
 
-        :root {
-            --primary-green: #2D5016;
-            --light-green: #4A7C23;
-            --accent-green: #7CB342;
-            --earth-brown: #8D6E63;
-            --warm-cream: #F5F5DC;
-            --soft-white: #FAFAFA;
-            --dark-text: #1a1a1a;
-            --leaf-pattern: url('https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/fdb39edf740dd2e9d9683373bd1d7b6137f4c7c5.jpg');
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f0f7ee; }
+        ::-webkit-scrollbar-thumb { background: #3d8432; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2d6a25; }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-            background: var(--soft-white);
-            color: var(--dark-text);
-        }
-
-        /* Navigation */
-        .nav-dots {
-            position: fixed;
-            right: 30px;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 1000;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .nav-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: rgba(45, 80, 22, 0.3);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        .nav-dot.active {
-            background: var(--primary-green);
-            transform: scale(1.3);
-            border-color: var(--accent-green);
-        }
-
-        .nav-dot:hover {
-            background: var(--light-green);
-            transform: scale(1.2);
-        }
-
-        /* Progress Bar */
-        .progress-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary-green), var(--accent-green));
-            z-index: 1001;
-            transition: width 0.3s ease;
-        }
-
-        /* Sections */
-        .section {
-            min-height: 100vh;
-            width: 100%;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 60px 20px;
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .section.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, rgba(45, 80, 22, 0.95), rgba(74, 124, 35, 0.9)),
-                        url('https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/fdb39edf740dd2e9d9683373bd1d7b6137f4c7c5.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: white;
-            text-align: center;
-            overflow: hidden;
-        }
-
-        .hero-content {
-            max-width: 900px;
-            z-index: 2;
-            position: relative;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            padding: 10px 25px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 30px;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(3rem, 8vw, 5rem);
-            font-weight: 700;
-            margin-bottom: 20px;
-            line-height: 1.1;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .hero-subtitle {
-            font-size: 1.5rem;
-            opacity: 0.9;
-            margin-bottom: 40px;
-            font-weight: 300;
-        }
-
-        .hero-tagline {
-            font-size: 1.1rem;
-            opacity: 0.8;
-            max-width: 600px;
-            margin: 0 auto 40px;
-            line-height: 1.6;
-        }
-
-        .scroll-indicator {
+        .grain::after {
+            content: '';
             position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            animation: bounce 2s infinite;
-        }
-
-        .scroll-indicator i {
-            font-size: 2rem;
-            color: white;
-            opacity: 0.7;
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
-            40% { transform: translateX(-50%) translateY(-20px); }
-            60% { transform: translateX(-50%) translateY(-10px); }
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.03;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
         }
 
         @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
         }
-
-        /* Content Container */
-        .content-wrapper {
-            max-width: 1200px;
-            width: 100%;
-            margin: 0 auto;
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
         }
+        .float-anim { animation: float 6s ease-in-out infinite; }
+        .float-anim-slow { animation: floatSlow 8s ease-in-out infinite; }
 
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
+        .parallax-img { transition: transform 0.1s ease-out; }
 
-        .section-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 5rem;
-            color: var(--primary-green);
-            opacity: 0.1;
-            position: absolute;
-            top: 40px;
-            left: 40px;
-            font-weight: 700;
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2rem, 4vw, 3rem);
-            color: var(--primary-green);
-            margin-bottom: 15px;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 3px;
-            background: var(--accent-green);
-        }
-
-        .section-subtitle {
-            color: #666;
-            font-size: 1.1rem;
-            max-width: 600px;
-            margin: 20px auto 0;
-        }
-
-        /* Management Functions Grid */
-        .mgmt-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
-
-        .mgmt-card {
-            background: white;
-            border-radius: 20px;
-            padding: 40px 30px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(45, 80, 22, 0.1);
-        }
-
-        .mgmt-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: linear-gradient(90deg, var(--primary-green), var(--accent-green));
-            transform: scaleX(0);
-            transition: transform 0.4s ease;
-        }
-
-        .mgmt-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 60px rgba(45, 80, 22, 0.15);
-        }
-
-        .mgmt-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .mgmt-icon {
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 25px;
-            font-size: 1.8rem;
-            color: white;
-            transition: transform 0.3s ease;
-        }
-
-        .mgmt-card:hover .mgmt-icon {
-            transform: rotate(360deg);
-        }
-
-        .mgmt-card h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            color: var(--primary-green);
-            margin-bottom: 15px;
-        }
-
-        .mgmt-card p {
-            color: #555;
-            line-height: 1.7;
-            font-size: 0.95rem;
-        }
-
-        .mgmt-details {
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px dashed #ddd;
-        }
-
-        .mgmt-details li {
-            list-style: none;
-            padding: 8px 0;
-            color: #666;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .mgmt-details li i {
-            color: var(--accent-green);
-            font-size: 0.8rem;
-        }
-
-        /* Fayol Principles */
-        .fayol-section {
-            background: linear-gradient(to bottom, #f8f9f5, #fff);
-        }
-
-        .principles-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 25px;
-        }
-
-        .principle-card {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            border-left: 4px solid var(--accent-green);
+        .section-indicator {
             transition: all 0.3s ease;
-            cursor: pointer;
+        }
+        .section-indicator.active {
+            background: #3d8432;
+            height: 32px;
+            width: 4px;
         }
 
-        .principle-card:hover {
-            transform: translateX(10px);
-            box-shadow: 0 10px 30px rgba(45, 80, 22, 0.1);
-        }
-
-        .principle-header {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-
-        .principle-number {
-            width: 40px;
-            height: 40px;
-            background: var(--primary-green);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 1.1rem;
-        }
-
-        .principle-card h3 {
-            color: var(--primary-green);
-            font-size: 1.3rem;
-        }
-
-        .principle-card p {
-            color: #555;
-            line-height: 1.6;
-            font-size: 0.95rem;
-        }
-
-        .principle-application {
-            margin-top: 15px;
-            padding: 15px;
-            background: #f8f9f5;
-            border-radius: 10px;
-            font-size: 0.9rem;
-            color: var(--dark-text);
-            border-left: 3px solid var(--accent-green);
-        }
-
-        /* Triple Bottom Line */
-        .tbl-section {
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d3436 100%);
-            color: white;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .tbl-section::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(124, 179, 66, 0.1) 0%, transparent 70%);
-            border-radius: 50%;
-        }
-
-        .tbl-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .tbl-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 40px;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .tbl-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.05) 100%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .tbl-card:hover::before {
-            opacity: 1;
-        }
-
-        .tbl-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(124, 179, 66, 0.3);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        }
-
-        .tbl-icon {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            display: block;
-        }
-
-        .profit-icon { color: #FFD700; }
-        .people-icon { color: #FF6B6B; }
-        .planet-icon { color: #4ECDC4; }
-
-        .tbl-card h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            margin-bottom: 20px;
-            color: white;
-        }
-
-        .tbl-content h4 {
-            color: rgba(255,255,255,0.8);
-            margin: 20px 0 10px;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .tbl-content p, .tbl-content ul {
-            color: rgba(255,255,255,0.7);
-            line-height: 1.7;
-            font-size: 0.95rem;
-        }
-
-        .tbl-content ul {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .tbl-content li {
-            padding: 5px 0;
-            padding-left: 20px;
-            position: relative;
-        }
-
-        .tbl-content li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--accent-green);
-        }
-
-        /* Interactive Features */
-        .interactive-tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .tab-btn {
-            padding: 12px 25px;
-            border: 2px solid var(--primary-green);
-            background: transparent;
-            color: var(--primary-green);
-            border-radius: 30px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .tab-btn.active, .tab-btn:hover {
-            background: var(--primary-green);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        .tab-content {
+        .tab-panel {
             display: none;
-            animation: fadeIn 0.5s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
-        .tab-content.active {
+        .tab-panel.active {
             display: block;
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
         }
 
-        /* Stats Counter */
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 30px;
-            margin: 50px 0;
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-dark {
+            background: rgba(26, 56, 24, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .stat-box {
-            text-align: center;
-            padding: 30px;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        .img-reveal {
+            clip-path: inset(100% 0 0 0);
+            transition: clip-path 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .img-reveal.revealed {
+            clip-path: inset(0 0 0 0);
         }
 
-        .stat-number {
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--primary-green);
-            font-family: 'Playfair Display', serif;
-            display: block;
+        .tilt-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        .tilt-card-inner {
+            transition: transform 0.3s ease;
+            transform-style: preserve-3d;
         }
 
-        .stat-label {
-            color: #666;
-            font-size: 0.9rem;
-            margin-top: 5px;
-        }
-
-        /* Timeline */
-        .timeline {
+        .ripple {
             position: relative;
-            max-width: 800px;
-            margin: 50px auto;
+            overflow: hidden;
         }
-
-        .timeline::before {
+        .ripple::after {
             content: '';
             position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 2px;
-            height: 100%;
-            background: linear-gradient(to bottom, var(--primary-green), var(--accent-green));
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 40px;
-            width: 50%;
-            padding: 0 40px;
-        }
-
-        .timeline-item:nth-child(odd) {
-            left: 0;
-            text-align: right;
-        }
-
-        .timeline-item:nth-child(even) {
-            left: 50%;
-            text-align: left;
-        }
-
-        .timeline-dot {
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background: var(--accent-green);
-            border-radius: 50%;
-            top: 5px;
-            border: 4px solid white;
-            box-shadow: 0 0 0 3px var(--primary-green);
-        }
-
-        .timeline-item:nth-child(odd) .timeline-dot {
-            right: -10px;
-        }
-
-        .timeline-item:nth-child(even) .timeline-dot {
-            left: -10px;
-        }
-
-        .timeline-content {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-        }
-
-        .timeline-content h4 {
-            color: var(--primary-green);
-            margin-bottom: 10px;
-            font-family: 'Playfair Display', serif;
-        }
-
-        /* Footer/Conclusion */
-        .conclusion {
-            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
-            color: white;
-            text-align: center;
-        }
-
-        .conclusion h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            margin-bottom: 30px;
-        }
-
-        .conclusion-text {
-            font-size: 1.2rem;
-            max-width: 800px;
-            margin: 0 auto 40px;
-            line-height: 1.8;
-            opacity: 0.95;
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 15px 40px;
-            background: white;
-            color: var(--primary-green);
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            margin-top: 20px;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-dots {
-                display: none;
-            }
-            
-            .timeline::before {
-                left: 20px;
-            }
-            
-            .timeline-item {
-                width: 100%;
-                left: 0 !important;
-                padding-left: 60px;
-                text-align: left !important;
-            }
-            
-            .timeline-dot {
-                left: 10px !important;
-                right: auto !important;
-            }
-            
-            .section-number {
-                font-size: 3rem;
-                top: 20px;
-                left: 20px;
-            }
-        }
-
-        /* Particle Effect */
-        .particles {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
+            width: 100%; height: 100%;
+            top: 0; left: 0;
             pointer-events: none;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.3) 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform 0.5s, opacity 0.5s;
         }
-
-        .particle {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            background: rgba(124, 179, 66, 0.3);
-            border-radius: 50%;
-            animation: float-particle 15s infinite;
-        }
-
-        @keyframes float-particle {
-            0%, 100% {
-                transform: translateY(100vh) rotate(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 1;
-            }
-            90% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-100vh) rotate(720deg);
-                opacity: 0;
-            }
-        }
-
-        /* Material Showcase */
-        .material-showcase {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .material-item {
-            position: relative;
-            border-radius: 15px;
-            overflow: hidden;
-            height: 200px;
-            cursor: pointer;
-        }
-
-        .material-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .material-item:hover img {
-            transform: scale(1.1);
-        }
-
-        .material-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
-            padding: 20px;
-            color: white;
-            transform: translateY(100%);
-            transition: transform 0.3s ease;
-        }
-
-        .material-item:hover .material-overlay {
-            transform: translateY(0);
+        .ripple:active::after {
+            transform: scale(0, 0);
+            opacity: 0.3;
+            transition: 0s;
         }
     </style>
 </head>
-<body>
+<body class="bg-tea-50 text-gray-800">
 
-    <!-- Progress Bar -->
-    <div class="progress-bar" id="progressBar"></div>
-
-    <!-- Navigation Dots -->
-    <div class="nav-dots">
-        <div class="nav-dot active" onclick="scrollToSection(0)"></div>
-        <div class="nav-dot" onclick="scrollToSection(1)"></div>
-        <div class="nav-dot" onclick="scrollToSection(2)"></div>
-        <div class="nav-dot" onclick="scrollToSection(3)"></div>
-        <div class="nav-dot" onclick="scrollToSection(4)"></div>
-        <div class="nav-dot" onclick="scrollToSection(5)"></div>
-    </div>
-
-    <!-- Section 1: Hero -->
-    <section class="section hero active" id="section-0">
-        <div class="particles" id="particles"></div>
-        <div class="hero-content">
-            <div class="hero-badge">Group Work Presentation</div>
-            <h1>EcoSmart Ltd</h1>
-            <p class="hero-subtitle">Creating and Managing a Sustainable Company</p>
-            <p class="hero-tagline">Revolutionizing school bags through eco-friendly innovation, effective management, and sustainable operations that honor the Triple Bottom Line.</p>
-            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 30px;">
-                <span style="background: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 25px; font-size: 0.9rem;">
-                    <i class="fas fa-leaf" style="margin-right: 8px;"></i>Eco-Friendly
-                </span>
-                <span style="background: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 25px; font-size: 0.9rem;">
-                    <i class="fas fa-chart-line" style="margin-right: 8px;"></i>Sustainable
-                </span>
-                <span style="background: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 25px; font-size: 0.9rem;">
-                    <i class="fas fa-users" style="margin-right: 8px;"></i>Responsible
-                </span>
+    <!-- Fixed Navigation -->
+    <nav id="main-nav" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 opacity-0 -translate-y-full">
+        <div class="glass-dark px-6 py-4">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-tea-400 to-tea-600 flex items-center justify-center">
+                        <i class="fas fa-leaf text-white text-sm"></i>
+                    </div>
+                    <span class="font-serif text-white text-lg font-semibold tracking-wide">Sunrise Tea</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#hero" class="text-white/70 hover:text-white text-sm font-medium transition-colors">Home</a>
+                    <a href="#scenario" class="text-white/70 hover:text-white text-sm font-medium transition-colors">Scenario</a>
+                    <a href="#analysis" class="text-white/70 hover:text-white text-sm font-medium transition-colors">Analysis</a>
+                    <a href="#polc" class="text-white/70 hover:text-white text-sm font-medium transition-colors">POLC</a>
+                    <a href="#outcome" class="text-white/70 hover:text-white text-sm font-medium transition-colors">Outcome</a>
+                </div>
+                <button class="md:hidden text-white text-xl"><i class="fas fa-bars"></i></button>
             </div>
         </div>
-        <div class="scroll-indicator">
+    </nav>
+
+    <!-- Section Indicators -->
+    <div class="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-3">
+        <div class="section-indicator w-1 h-3 rounded-full bg-tea-300 cursor-pointer" data-section="0"></div>
+        <div class="section-indicator w-1 h-3 rounded-full bg-tea-300 cursor-pointer" data-section="1"></div>
+        <div class="section-indicator w-1 h-3 rounded-full bg-tea-300 cursor-pointer" data-section="2"></div>
+        <div class="section-indicator w-1 h-3 rounded-full bg-tea-300 cursor-pointer" data-section="3"></div>
+        <div class="section-indicator w-1 h-3 rounded-full bg-tea-300 cursor-pointer" data-section="4"></div>
+        <div class="section-indicator w-1 h-3 rounded-full bg-tea-300 cursor-pointer" data-section="5"></div>
+        <div class="section-indicator w-1 h-3 rounded-full bg-tea-300 cursor-pointer" data-section="6"></div>
+    </div>
+
+    <!-- Progress Ring -->
+    <div class="fixed bottom-6 right-6 z-40 hidden lg:block">
+        <svg class="w-14 h-14" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="26" fill="none" stroke="#d9ebd4" stroke-width="3"/>
+            <circle id="progress-circle" class="progress-ring__circle" cx="30" cy="30" r="26" fill="none" stroke="#3d8432" stroke-width="3" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36"/>
+            <text id="progress-text" x="30" y="34" text-anchor="middle" class="text-xs font-bold fill-tea-700">0%</text>
+        </svg>
+    </div>
+
+    <!-- ==================== HERO ==================== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden grain">
+        <div class="absolute inset-0 z-[1]">
+            <img src="https://kimi-web-img.moonshot.cn/img/antonytrivet.co.ke/dfe858d7711543b5a443cbaba87f2109a966b4ee.jpg" 
+                 alt="Kericho Tea Landscape" 
+                 class="w-full h-full object-cover opacity-60 parallax-img" id="hero-bg">
+            <div class="absolute inset-0 bg-gradient-to-b from-tea-900/70 via-tea-800/50 to-tea-900/90"></div>
+        </div>
+
+        <div id="leaf-container" class="absolute inset-0 z-[2] pointer-events-none overflow-hidden"></div>
+
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+            <div class="mb-6 inline-flex items-center gap-2 px-5 py-2 rounded-full glass text-white/90 text-sm font-medium tracking-widest uppercase float-anim-slow">
+                <i class="fas fa-book-open text-tea-300"></i>
+                Principles of Management
+            </div>
+
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[0.95] mb-8" id="hero-title">
+                <span class="block overflow-hidden">
+                    <span class="inline-block hero-char">The Day the</span>
+                </span>
+                <span class="block overflow-hidden">
+                    <span class="inline-block hero-char text-tea-300">Farmers Refused</span>
+                </span>
+                <span class="block overflow-hidden">
+                    <span class="inline-block hero-char">to Load the Tea Truck</span>
+                </span>
+            </h1>
+
+            <p class="text-white/70 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed hero-subtitle opacity-0">
+                A case analysis of conflict resolution at <span class="text-tea-300 font-semibold">Sunrise Tea Company</span>, Kericho — demonstrating how the POLC framework transforms crisis into opportunity.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 hero-cta opacity-0">
+                <a href="#scenario" class="ripple group relative px-8 py-4 bg-tea-500 hover:bg-tea-400 text-white font-semibold rounded-full overflow-hidden transition-all duration-300 shadow-lg shadow-tea-500/30 hover:shadow-tea-400/40">
+                    <span class="relative z-10 flex items-center gap-2">
+                        Explore the Case <i class="fas fa-arrow-down group-hover:translate-y-1 transition-transform"></i>
+                    </span>
+                </a>
+                <a href="#polc" class="px-8 py-4 border border-white/30 hover:border-white/60 text-white font-medium rounded-full transition-all duration-300 hover:bg-white/10">
+                    View POLC Analysis
+                </a>
+            </div>
+
+            <div class="mt-16 glass rounded-2xl p-6 max-w-3xl mx-auto hero-members opacity-0">
+                <p class="text-white/50 text-xs uppercase tracking-widest mb-4">Group Members</p>
+                <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-white/80 text-sm">
+                    <span class="flex items-center gap-2"><i class="fas fa-user text-tea-300 text-xs"></i>Mark Kigen Yego <span class="text-white/40">203764</span></span>
+                    <span class="flex items-center gap-2"><i class="fas fa-user text-tea-300 text-xs"></i>Nkunda Rwanika Auxence <span class="text-white/40">223261</span></span>
+                    <span class="flex items-center gap-2"><i class="fas fa-user text-tea-300 text-xs"></i>Mark Karanja Murira <span class="text-white/40">228868</span></span>
+                    <span class="flex items-center gap-2"><i class="fas fa-user text-tea-300 text-xs"></i>Nembe Emmanuel Obora <span class="text-white/40">225331</span></span>
+                    <span class="flex items-center gap-2"><i class="fas fa-user text-tea-300 text-xs"></i>Kabelo Ogolla <span class="text-white/40">229112</span></span>
+                    <span class="flex items-center gap-2"><i class="fas fa-user text-tea-300 text-xs"></i>Gladys Gikonyo <span class="text-white/40">227138</span></span>
+                    <span class="flex items-center gap-2"><i class="fas fa-user text-tea-300 text-xs"></i>Burhanuddin Yusuf Ezzi <span class="text-white/40">195655</span></span>
+                    <span class="flex items-center gap-2"><i class="fas fa-user text-tea-300 text-xs"></i>Emmanuel Kimemia <span class="text-white/40">229099</span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white/40 animate-bounce">
+            <span class="text-xs uppercase tracking-widest">Scroll</span>
             <i class="fas fa-chevron-down"></i>
         </div>
     </section>
 
-    <!-- Section 2: Management Functions -->
-    <section class="section" id="section-1">
-        <div class="section-number">01</div>
-        <div class="content-wrapper">
-            <div class="section-header">
-                <h2 class="section-title">Four Management Functions</h2>
-                <p class="section-subtitle">Our comprehensive approach to managing EcoSmart Ltd through Planning, Organizing, Leading, and Controlling</p>
+    <!-- ==================== INTRODUCTION ==================== -->
+    <section id="intro" class="relative py-24 md:py-32 bg-white overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-tea-100 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-earth-100 rounded-full blur-3xl opacity-40 translate-y-1/2 -translate-x-1/2"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="gsap-fade-left">
+                    <div class="inline-flex items-center gap-2 text-tea-600 font-semibold text-sm uppercase tracking-widest mb-4">
+                        <span class="w-8 h-[2px] bg-tea-500"></span>
+                        Introduction
+                    </div>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-6">
+                        Management is not about <span class="text-tea-600">avoiding</span> conflict — it is about <span class="text-tea-600">resolving</span> it.
+                    </h2>
+                    <p class="text-gray-600 leading-relaxed mb-6 text-lg">
+                        Every organisation, regardless of size or industry, is bound to experience conflict. What distinguishes a competent manager from an ordinary one is not the absence of conflict, but the ability to diagnose its root cause and respond using sound managerial principles.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        This report analyses the case of <strong class="text-tea-700">Sunrise Tea Company</strong>, a tea processing firm in Kericho, Kenya, whose relationship with over 400 registered smallholder farmers was nearly disrupted by the misconduct of a single employee — its collection truck driver, Peter.
+                    </p>
+
+                    <div class="flex items-center gap-4 p-4 bg-tea-50 rounded-xl border border-tea-100">
+                        <div class="w-12 h-12 rounded-full bg-tea-500 flex items-center justify-center">
+                            <i class="fas fa-lightbulb text-white"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-tea-800 text-sm">Key Insight</p>
+                            <p class="text-tea-600 text-sm">The actions of one employee on the front line can ruin years of carefully built relationships.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative gsap-fade-right">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-tea-900/20">
+                        <img src="https://kimi-web-img.moonshot.cn/img/img2.chinadaily.com.cn/71eb7f168df8b6d994b43096d7f4c304d13e13aa.jpeg" 
+                             alt="Kenyan Tea Farmers" 
+                             class="w-full h-[500px] object-cover img-reveal" id="intro-img">
+                        <div class="absolute inset-0 bg-gradient-to-t from-tea-900/40 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <div class="glass rounded-xl p-4">
+                                <p class="text-white text-sm font-medium">400+ Smallholder Farmers</p>
+                                <p class="text-white/70 text-xs mt-1">Kapsimotwo Tea Collection Centre, Kericho</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-6 -right-6 w-24 h-24 border-2 border-tea-300 rounded-2xl -z-10"></div>
+                    <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-tea-100 rounded-2xl -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SCENARIO ==================== -->
+    <section id="scenario" class="relative py-24 md:py-32 bg-tea-900 text-white overflow-hidden grain">
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://kimi-web-img.moonshot.cn/img/blogger.googleusercontent.com/b1236095c1fb08d3ca4ddf695f94fe36b46d3b71.jpg" 
+                 alt="Kericho Tea Fields" 
+                 class="w-full h-full object-cover parallax-img">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-tea-900 via-tea-900/95 to-tea-900/80"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 gsap-fade-up">
+                <span class="text-tea-300 text-sm font-semibold uppercase tracking-widest">The Crisis</span>
+                <h2 class="font-serif text-4xl md:text-6xl font-bold mt-4">The Scenario</h2>
+                <p class="text-white/60 mt-4 max-w-2xl mx-auto text-lg">Tuesday morning, peak harvest season. The routine was broken.</p>
             </div>
 
-            <div class="interactive-tabs">
-                <button class="tab-btn active" onclick="showTab('planning')">Planning</button>
-                <button class="tab-btn" onclick="showTab('organizing')">Organizing</button>
-                <button class="tab-btn" onclick="showTab('leading')">Leading</button>
-                <button class="tab-btn" onclick="showTab('controlling')">Controlling</button>
-            </div>
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="tilt-card gsap-fade-up" style="transition-delay: 0.1s">
+                    <div class="tilt-card-inner glass-dark rounded-2xl p-8 h-full border border-white/10 hover:border-tea-400/30 transition-colors">
+                        <div class="w-14 h-14 rounded-xl bg-tea-500/20 flex items-center justify-center mb-6">
+                            <i class="fas fa-clock text-tea-300 text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold mb-4">The Daily Routine</h3>
+                        <p class="text-white/70 leading-relaxed mb-4">
+                            Every morning at <span class="text-tea-300 font-semibold">6:00 a.m.</span>, driver Peter collected freshly plucked green tea leaves from the Kapsimotwo Tea Collection Centre. The leaves had to reach the factory before noon while still fresh.
+                        </p>
+                        <div class="flex items-center gap-2 text-tea-300 text-sm mt-6">
+                            <i class="fas fa-truck"></i>
+                            <span>Collection Truck Route</span>
+                        </div>
+                    </div>
+                </div>
 
-            <div id="planning" class="tab-content active">
-                <div class="mgmt-grid">
-                    <div class="mgmt-card">
-                        <div class="mgmt-icon"><i class="fas fa-bullseye"></i></div>
-                        <h3>Strategic Planning</h3>
-                        <p>Establishing long-term vision to become the leading eco-friendly school bag provider in the region within 5 years.</p>
-                        <ul class="mgmt-details">
-                            <li><i class="fas fa-check"></i> Market analysis of sustainable product demand</li>
-                            <li><i class="fas fa-check"></i> Setting SMART objectives for growth</li>
-                            <li><i class="fas fa-check"></i> Resource allocation strategies</li>
-                        </ul>
+                <div class="tilt-card gsap-fade-up" style="transition-delay: 0.2s">
+                    <div class="tilt-card-inner glass-dark rounded-2xl p-8 h-full border border-red-500/20 hover:border-red-400/40 transition-colors relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-red-500/10 rounded-full blur-2xl"></div>
+                        <div class="w-14 h-14 rounded-xl bg-red-500/20 flex items-center justify-center mb-6 relative z-10">
+                            <i class="fas fa-hand-paper text-red-400 text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold mb-4 relative z-10">The Protest</h3>
+                        <p class="text-white/70 leading-relaxed mb-4 relative z-10">
+                            On a Tuesday at <span class="text-red-300 font-semibold">8:30 a.m.</span>, farmers refused to load their tea. They surrounded the truck with placards reading <em class="text-white/90">"We Want Respect," "Change the Driver,"</em> and <em class="text-white/90">"No More Abuse."</em>
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-6 relative z-10">
+                            <span class="px-3 py-1 bg-red-500/20 text-red-300 text-xs rounded-full">Boycott</span>
+                            <span class="px-3 py-1 bg-red-500/20 text-red-300 text-xs rounded-full">Peak Season</span>
+                        </div>
                     </div>
-                    <div class="mgmt-card">
-                        <div class="mgmt-icon"><i class="fas fa-calendar-alt"></i></div>
-                        <h3>Operational Planning</h3>
-                        <p>Detailed short-term plans for daily operations, production schedules, and inventory management.</p>
-                        <ul class="mgmt-details">
-                            <li><i class="fas fa-check"></i> Weekly production targets</li>
-                            <li><i class="fas fa-check"></i> Supply chain coordination</li>
-                            <li><i class="fas fa-check"></i> Quality control checkpoints</li>
-                        </ul>
-                    </div>
-                    <div class="mgmt-card">
-                        <div class="mgmt-icon"><i class="fas fa-shield-alt"></i></div>
-                        <h3>Contingency Planning</h3>
-                        <p>Preparing for potential disruptions in supply chain, market changes, or environmental regulations.</p>
-                        <ul class="mgmt-details">
-                            <li><i class="fas fa-check"></i> Alternative supplier identification</li>
-                            <li><i class="fas fa-check"></i> Financial buffer strategies</li>
-                            <li><i class="fas fa-check"></i> Risk assessment protocols</li>
-                        </ul>
+                </div>
+
+                <div class="tilt-card gsap-fade-up" style="transition-delay: 0.3s">
+                    <div class="tilt-card-inner glass-dark rounded-2xl p-8 h-full border border-gold-400/20 hover:border-gold-400/40 transition-colors">
+                        <div class="w-14 h-14 rounded-xl bg-gold-400/20 flex items-center justify-center mb-6">
+                            <i class="fas fa-users text-gold-400 text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold mb-4">Management Arrives</h3>
+                        <p class="text-white/70 leading-relaxed mb-4">
+                            The <span class="text-gold-400 font-semibold">General Manager</span>, together with the HR Manager and Operations Supervisor, engaged farmer representatives directly. Through dialogue, the root cause emerged — it was not about prices or payments.
+                        </p>
+                        <div class="flex items-center gap-2 text-gold-400 text-sm mt-6">
+                            <i class="fas fa-comments"></i>
+                            <span>Direct Dialogue</span>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div id="organizing" class="tab-content">
-                <div class="mgmt-grid">
-                    <div class="mgmt-card">
-                        <div class="mgmt-icon"><i class="fas fa-sitemap"></i></div>
-                        <h3>Organizational Structure</h3>
-                        <p>Flat hierarchy promoting quick decision-making and open communication between departments.</p>
-                        <ul class="mgmt-details">
-                            <li><i class="fas fa-check"></i> Production & Manufacturing Unit</li>
-                            <li><i class="fas fa-check"></i> Sustainability & R&D Department</li>
-                            <li><i class="fas fa-check"></i> Marketing & Sales Team</li>
-                            <li><i class="fas fa-check"></i> Quality Assurance Division</li>
-                        </ul>
-                    </div>
-                    <div class="mgmt-card">
-                        <div class="mgmt-icon"><i class="fas fa-tasks"></i></div>
-                        <h3>Resource Allocation</h3>
-                        <p>Efficient distribution of human, financial, and material resources to maximize productivity.</p>
-                        <ul class="mgmt-details">
-                            <li><i class="fas fa-check"></i> Cross-functional team assignments</li>
-                            <li><i class="fas fa-check"></i> Budget distribution by priority</li>
-                            <li><i class="fas fa-check"></i> Equipment and technology investment</li>
-                        </ul>
-                    </div>
-                    <div class="mgmt-card">
-                        <div class="mgmt-icon"><i class="fas fa-handshake"></i></div>
-                        <h3>Partnership Management</h3>
-                        <p>Building strong relationships with sustainable suppliers, distributors, and community partners.</p>
-                        <ul class="mgmt-details">
-                            <li><i class="fas fa-check"></i> Local organic cotton farmers</li>
-                            <li><i class="fas fa-check"></i> Recycled material suppliers</li>
-                            <li><i class="fas fa-check"></i> Eco-certification bodies</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+            <div class="mt-20 gsap-fade-up">
+                <h3 class="font-serif text-2xl font-bold text-center mb-12">Peter's Pattern of Misconduct</h3>
+                <div class="relative">
+                    <div class="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-tea-400 via-tea-600 to-transparent hidden md:block"></div>
 
-            <div id="leading" class="tab-content">
-                <div class="mgmt-grid">
-                    <div class="mgmt-card">
-                        <div class="mgmt-icon"><i class="fas fa-users-cog"></i></div>
-                        <h3>Leadership Style</h3>
-                        <p>Transformational leadership inspiring employees toward sustainability goals and innovation.</p>
-                        <ul class="mgmt-details">
-                            <li><i class="fas fa-check"></i> Leading by example in sustainability</li>
-                            <li><i class="fas fa-check"></i> Open-door policy for all employees</li>
-                            <li><i class="fas fa-check"></i> Regular team-building activities</li>
-                        </ul>
-                    </div>
-                    <div class="mgmt-card">
-                        <div class="mgmt-icon"><i class="fas fa-comments"></i></div>
-                        <h3>Communication</h3>
-                        <p>Transparent, two-way communication channels ensuring everyone understands the company's mission.</p>
-                        <ul class="mgmt-details">
-                            <li><i class="fas fa-check"></i> Weekly all-hands meetings</li>
-                            <li><i class="fas fa-check"></i> Digital collaboration platforms</li>
-                            <li><i class="fas fa-check"></i> Feedback and suggestion systems</li>
-                        </ul>
-                    </div>
-                    <div class="mgmt-card">
-                        <div class="mgmt-icon"><i class="fas fa-fire"></i></div>
-                        <h3>Motivation</h3>
-                        <p>Incentive programs that reward both performance and sustainable practices.</p>
-                        <ul class="mgmt-details">
-                            <li><i class="fas fa-check"></i> Green innovation bonuses</li>
-                            <li><i class="fas fa-check"></i> Professional development opportunities</li>
-                            <li><i class="fas fa-check"></i> Profit-sharing schemes</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+                    <div class="space-y-8 md:space-y-0">
+                        <div class="md:grid md:grid-cols-2 md:gap-16 items-center group">
+                            <div class="md:text-right mb-4 md:mb-0">
+                                <div class="inline-flex items-center gap-3 md:flex-row-reverse">
+                                    <div class="w-10 h-10 rounded-full bg-red-500/20 border border-red-500/40 flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-comment-slash text-red-400 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-white">Verbal Abuse</h4>
+                                        <p class="text-white/60 text-sm">Routinely insulted elderly farmers with disrespectful language</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hidden md:block"></div>
+                        </div>
 
-            <div id="controlling" class="tab-content">
-                <div class="mgmt-grid">
-                    <div class="mgmt-card">
-                        <div class="mgmt-icon"><i class="fas fa-chart-bar"></i></div>
-                        <h3>Performance Metrics</h3>
-                        <p>Key Performance Indicators (KPIs) tracking financial, environmental, and social outcomes.</p>
-                        <ul class="mgmt-details">
-                            <li><i class="fas fa-check"></i> Monthly sales targets vs. actual</li>
-                            <li><i class="fas fa-check"></i> Carbon footprint per bag produced</li>
-                            <li><i class="fas fa-check"></i> Employee satisfaction scores</li>
-                        </ul>
-                    </div>
-                    <div class="mgmt-card">
-                        <div class="mgmt-icon"><i class="fas fa-balance-scale"></i></div>
-                        <h3>Quality Control</h3>
-                        <p>Rigorous standards ensuring every bag meets durability and sustainability certifications.</p>
-                        <ul class="mgmt-details">
-                            <li><i class="fas fa-check"></i> ISO 14001 environmental standards</li>
-                            <li><i class="fas fa-check"></i> Material sourcing audits</li>
-                            <li><i class="fas fa-check"></i> Product lifecycle testing</li>
-                        </ul>
-                    </div>
-                    <div class="mgmt-card">
-                        <div class="mgmt-icon"><i class="fas fa-sync-alt"></i></div>
-                        <h3>Continuous Improvement</h3>
-                        <p>Regular review cycles to identify inefficiencies and implement sustainable innovations.</p>
-                        <ul class="mgmt-details">
-                            <li><i class="fas fa-check"></i> Quarterly strategy reviews</li>
-                            <li><i class="fas fa-check"></i> Customer feedback integration</li>
-                            <li><i class="fas fa-check"></i> Process optimization initiatives</li>
-                        </ul>
+                        <div class="md:grid md:grid-cols-2 md:gap-16 items-center group">
+                            <div class="hidden md:block"></div>
+                            <div class="md:text-left mb-4 md:mb-0">
+                                <div class="inline-flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-orange-500/20 border border-orange-500/40 flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-hourglass-half text-orange-400 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-white">Chronic Lateness</h4>
+                                        <p class="text-white/60 text-sm">Arrived late and blamed farmers for resulting delays</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="md:grid md:grid-cols-2 md:gap-16 items-center group">
+                            <div class="md:text-right mb-4 md:mb-0">
+                                <div class="inline-flex items-center gap-3 md:flex-row-reverse">
+                                    <div class="w-10 h-10 rounded-full bg-yellow-500/20 border border-yellow-500/40 flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-box-open text-yellow-400 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-white">Careless Handling</h4>
+                                        <p class="text-white/60 text-sm">Handled tea bags carelessly causing spillage and losses</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hidden md:block"></div>
+                        </div>
+
+                        <div class="md:grid md:grid-cols-2 md:gap-16 items-center group">
+                            <div class="hidden md:block"></div>
+                            <div class="md:text-left mb-4 md:mb-0">
+                                <div class="inline-flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-purple-500/20 border border-purple-500/40 flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-child text-purple-400 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-white">Humiliation</h4>
+                                        <p class="text-white/60 text-sm">Publicly humiliated a farmer's grandson for slow loading</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="md:grid md:grid-cols-2 md:gap-16 items-center group">
+                            <div class="md:text-right">
+                                <div class="inline-flex items-center gap-3 md:flex-row-reverse">
+                                    <div class="w-10 h-10 rounded-full bg-red-600/20 border border-red-600/40 flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-hand-holding-usd text-red-500 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-white">Soliciting Bribes</h4>
+                                        <p class="text-white/60 text-sm">Demanded informal payments to prioritize tea loading</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hidden md:block"></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Section 3: Fayol's Principles -->
-    <section class="section fayol-section" id="section-2">
-        <div class="section-number">02</div>
-        <div class="content-wrapper">
-            <div class="section-header">
-                <h2 class="section-title">Fayol's Principles in Action</h2>
-                <p class="section-subtitle">Applying 5 key principles from Henri Fayol's 14 Principles of Management to EcoSmart Ltd</p>
+    <!-- ==================== 5W ANALYSIS ==================== -->
+    <section id="analysis" class="relative py-24 md:py-32 bg-earth-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 gsap-fade-up">
+                <span class="text-tea-600 text-sm font-semibold uppercase tracking-widest">Situation Analysis</span>
+                <h2 class="font-serif text-4xl md:text-6xl font-bold text-gray-900 mt-4">The Five Ws</h2>
+                <p class="text-gray-500 mt-4 max-w-xl mx-auto">A systematic framework for understanding the facts before making decisions.</p>
             </div>
 
-            <div class="principles-container">
-                <div class="principle-card" onclick="togglePrinciple(this)">
-                    <div class="principle-header">
-                        <div class="principle-number">1</div>
-                        <h3>Division of Work</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="gsap-scale bg-white rounded-2xl p-8 shadow-lg shadow-gray-200/50 border border-gray-100 hover:shadow-xl hover:shadow-tea-200/30 transition-all duration-500 group">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-tea-400 to-tea-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+                        <span class="text-white font-serif text-2xl font-bold">W</span>
                     </div>
-                    <p>Specialization increases efficiency by allowing employees to focus on specific tasks where they excel.</p>
-                    <div class="principle-application">
-                        <strong>EcoSmart Application:</strong> We divide production into specialized teams—cutting, sewing, quality check, and packaging—each trained in specific sustainable techniques. Design team focuses on eco-innovation while marketing specializes in green storytelling.
-                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Who?</h3>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li class="flex items-start gap-2"><i class="fas fa-check-circle text-tea-500 mt-1 text-xs"></i>400+ smallholder tea farmers</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check-circle text-tea-500 mt-1 text-xs"></i>Peter, the company driver</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check-circle text-tea-500 mt-1 text-xs"></i>General Manager</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check-circle text-tea-500 mt-1 text-xs"></i>HR Manager & Operations Supervisor</li>
+                    </ul>
                 </div>
 
-                <div class="principle-card" onclick="togglePrinciple(this)">
-                    <div class="principle-header">
-                        <div class="principle-number">2</div>
-                        <h3>Authority & Responsibility</h3>
+                <div class="gsap-scale bg-white rounded-2xl p-8 shadow-lg shadow-gray-200/50 border border-gray-100 hover:shadow-xl hover:shadow-tea-200/30 transition-all duration-500 group" style="transition-delay: 0.1s">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-earth-400 to-earth-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+                        <span class="text-white font-serif text-2xl font-bold">W</span>
                     </div>
-                    <p>Managers must have the authority to give orders and the responsibility that comes with it.</p>
-                    <div class="principle-application">
-                        <strong>EcoSmart Application:</strong> Department heads have authority to approve sustainable supplier contracts up to $10,000 and are responsible for meeting carbon reduction targets. Clear delegation with accountability ensures swift eco-friendly decision-making.
-                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">What?</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Farmers collectively refused to load their freshly picked tea leaves onto the company truck, effectively boycotting the driver until management intervened.
+                    </p>
                 </div>
 
-                <div class="principle-card" onclick="togglePrinciple(this)">
-                    <div class="principle-header">
-                        <div class="principle-number">3</div>
-                        <h3>Unity of Command</h3>
+                <div class="gsap-scale bg-white rounded-2xl p-8 shadow-lg shadow-gray-200/50 border border-gray-100 hover:shadow-xl hover:shadow-tea-200/30 transition-all duration-500 group" style="transition-delay: 0.2s">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-tea-500 to-tea-700 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+                        <span class="text-white font-serif text-2xl font-bold">W</span>
                     </div>
-                    <p>Each employee should receive orders from only one superior to avoid confusion and conflict.</p>
-                    <div class="principle-application">
-                        <strong>EcoSmart Application:</strong> Production staff report only to the Production Manager, who coordinates with other departments. This ensures clear communication of sustainability standards without conflicting instructions regarding material usage or quality.
-                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Where?</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        At the <strong class="text-tea-700">Kapsimotwo Tea Collection Centre</strong> in Kericho, Kenya — where farmers deliver harvested leaves for weighing and transport to the factory.
+                    </p>
                 </div>
 
-                <div class="principle-card" onclick="togglePrinciple(this)">
-                    <div class="principle-header">
-                        <div class="principle-number">4</div>
-                        <h3>Esprit de Corps</h3>
+                <div class="gsap-scale bg-white rounded-2xl p-8 shadow-lg shadow-gray-200/50 border border-gray-100 hover:shadow-xl hover:shadow-tea-200/30 transition-all duration-500 group" style="transition-delay: 0.3s">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+                        <span class="text-white font-serif text-2xl font-bold">W</span>
                     </div>
-                    <p>Promoting team spirit and unity among employees creates a harmonious and productive workplace.</p>
-                    <div class="principle-application">
-                        <strong>EcoSmart Application:</strong> Monthly "Green Team" meetings where all departments collaborate on sustainability challenges. Community volunteer days, shared eco-goals, and celebration of environmental milestones build strong team cohesion around our mission.
-                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">When?</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        <strong class="text-tea-700">Tuesday morning, ~8:30 a.m.</strong>, during the peak tea-harvesting season — a period when tea volumes and time-sensitivity are at their highest.
+                    </p>
                 </div>
 
-                <div class="principle-card" onclick="togglePrinciple(this)">
-                    <div class="principle-header">
-                        <div class="principle-number">5</div>
-                        <h3>Subordination of Individual Interests</h3>
-                    </div>
-                    <p>The interests of the organization should take precedence over individual interests.</p>
-                    <div class="principle-application">
-                        <strong>EcoSmart Application:</strong> While we value individual creativity, all decisions prioritize environmental impact and long-term sustainability over short-term profits. Employees agree to use sustainable commuting options and minimize waste, even if less convenient personally.
-                    </div>
-                </div>
-            </div>
-
-            <div class="stats-container" style="margin-top: 50px;">
-                <div class="stat-box">
-                    <span class="stat-number" data-target="14">0</span>
-                    <div class="stat-label">Total Fayol Principles</div>
-                </div>
-                <div class="stat-box">
-                    <span class="stat-number" data-target="5">0</span>
-                    <div class="stat-label">Applied at EcoSmart</div>
-                </div>
-                <div class="stat-box">
-                    <span class="stat-number" data-target="100">0</span>
-                    <div class="stat-label">% Management Commitment</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section 4: Triple Bottom Line - Profit -->
-    <section class="section tbl-section" id="section-3">
-        <div class="section-number">03</div>
-        <div class="content-wrapper">
-            <div class="section-header" style="color: white;">
-                <h2 class="section-title" style="color: white;">Triple Bottom Line</h2>
-                <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Balancing Profit, People, and Planet for sustainable success</p>
-            </div>
-
-            <div class="tbl-grid">
-                <!-- Profit -->
-                <div class="tbl-card">
-                    <i class="fas fa-coins tbl-icon profit-icon"></i>
-                    <h3>Profit</h3>
-                    <div class="tbl-content">
-                        <h4><i class="fas fa-dollar-sign"></i> Revenue Model</h4>
-                        <ul>
-                            <li>Premium pricing for certified eco-friendly bags (ksh450-750)</li>
-                            <li>B2B contracts with schools and educational institutions</li>
-                            <li>Subscription model for accessories and repairs</li>
-                            <li>Corporate bulk orders with customization</li>
-                        </ul>
-                        
-                        <h4><i class="fas fa-trophy"></i> Competitive Strategy</h4>
-                        <ul>
-                            <li>Carbon-neutral certification as differentiator</li>
-                            <li>Lifetime repair warranty reducing replacement costs</li>
-                            <li>Direct-to-consumer model cutting middlemen</li>
-                            <li>Loyalty program with recycling incentives</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- People -->
-                <div class="tbl-card">
-                    <i class="fas fa-heart tbl-icon people-icon"></i>
-                    <h3>People</h3>
-                    <div class="tbl-content">
-                        <h4><i class="fas fa-user-tie"></i> Employee Treatment</h4>
-                        <ul>
-                            <li>Living wage guarantee (30% above minimum wage)</li>
-                            <li>Comprehensive health and wellness benefits</li>
-                            <li>Flexible working hours and remote options</li>
-                            <li>Professional development stipends annually</li>
-                        </ul>
-                        
-                        <h4><i class="fas fa-hands-helping"></i> Community Support</h4>
-                        <ul>
-                            <li>1% of profits to local environmental education</li>
-                            <li>Free bags for underprivileged students</li>
-                            <li>Local hiring priority and internships</li>
-                            <li>Community recycling workshops monthly</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Planet -->
-                <div class="tbl-card">
-                    <i class="fas fa-globe-americas tbl-icon planet-icon"></i>
-                    <h3>Planet</h3>
-                    <div class="tbl-content">
-                        <h4><i class="fas fa-leaf"></i> Environmental Impact Reduction</h4>
-                        <ul>
-                            <li>100% renewable energy in manufacturing</li>
-                            <li>Zero-waste production target by Year 3</li>
-                            <li>Carbon-neutral shipping partnerships</li>
-                            <li>Take-back program for end-of-life bags</li>
-                        </ul>
-                        
-                        <h4><i class="fas fa-recycle"></i> Sustainable Materials</h4>
-                        <ul>
-                            <li>Recycled PET bottles (rPET) for fabric</li>
-                            <li>Organic cotton canvas</li>
-                            <li>Cork and hemp for reinforcements</li>
-                            <li>Water-based, non-toxic dyes only</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="material-showcase" style="margin-top: 40px;">
-                <div class="material-item">
-                    <img src="https://kimi-web-img.moonshot.cn/img/rifo-lab.com/9bf4c881df6baf93bc0e82755e6963d49e815f1a.webp" alt="Recycled Materials">
-                    <div class="material-overlay">
-                        <h4>Recycled rPET Fabric</h4>
-                        <p>Made from 12 recycled plastic bottles per bag</p>
-                    </div>
-                </div>
-                <div class="material-item">
-                    <img src="https://kimi-web-img.moonshot.cn/img/c8.alamy.com/6d4585413c87b0d277a4cb742b0f250c39c64ff1.jpg" alt="Organic Textures">
-                    <div class="material-overlay">
-                        <h4>Organic Cotton</h4>
-                        <p>Grown without pesticides or synthetic fertilizers</p>
-                    </div>
-                </div>
-                <div class="material-item">
-                    <img src="https://kimi-web-img.moonshot.cn/img/www.goingzerowaste.com/e77e720ced95966f6341764f68649b985e773ba3.png" alt="Eco Bags">
-                    <div class="material-overlay">
-                        <h4>Final Product</h4>
-                        <p>Durable, stylish, and 100% sustainable</p>
+                <div class="gsap-scale md:col-span-2 lg:col-span-2 bg-gradient-to-br from-tea-600 to-tea-800 rounded-2xl p-8 shadow-xl text-white group" style="transition-delay: 0.4s">
+                    <div class="flex items-start gap-6">
+                        <div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-500">
+                            <span class="text-white font-serif text-2xl font-bold">W</span>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold mb-3">Why?</h3>
+                            <p class="text-white/80 text-sm leading-relaxed mb-4">
+                                Because of Peter's repeated misconduct: verbal abuse and disrespect towards elderly farmers, chronic lateness for which he unfairly blamed farmers, careless and damaging handling of tea bags, humiliation of a farmer's family member, and allegations of soliciting bribes to prioritise loading.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-white/10 rounded-full text-xs">Disrespect</span>
+                                <span class="px-3 py-1 bg-white/10 rounded-full text-xs">Lateness</span>
+                                <span class="px-3 py-1 bg-white/10 rounded-full text-xs">Carelessness</span>
+                                <span class="px-3 py-1 bg-white/10 rounded-full text-xs">Humiliation</span>
+                                <span class="px-3 py-1 bg-white/10 rounded-full text-xs">Corruption</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Section 5: Implementation Timeline -->
-    <section class="section" id="section-4" style="background: #f8f9f5;">
-        <div class="section-number">04</div>
-        <div class="content-wrapper">
-            <div class="section-header">
-                <h2 class="section-title">Implementation Roadmap</h2>
-                <p class="section-subtitle">Our strategic timeline for launching and growing EcoSmart Ltd sustainably</p>
+    <!-- ==================== HOW ==================== -->
+    <section id="how" class="relative py-24 md:py-32 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 gsap-fade-up">
+                <span class="text-tea-600 text-sm font-semibold uppercase tracking-widest">Resolution Strategy</span>
+                <h2 class="font-serif text-4xl md:text-6xl font-bold text-gray-900 mt-4">How It Was Resolved</h2>
+                <p class="text-gray-500 mt-4 max-w-xl mx-auto">A structured, five-step approach to conflict resolution.</p>
             </div>
 
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h4>Phase 1: Foundation (Months 1-6)</h4>
-                        <p>Secure funding, establish supplier partnerships, obtain eco-certifications, hire core team, and develop prototype line.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h4>Phase 2: Launch (Months 7-12)</h4>
-                        <p>Soft launch with 3 product lines, establish online store, implement management systems, and initiate community programs.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h4>Phase 3: Growth (Year 2)</h4>
-                        <p>Expand to retail partnerships, launch B2B division, optimize supply chain, and achieve carbon-neutral operations.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h4>Phase 4: Scale (Year 3-5)</h4>
-                        <p>International expansion, circular economy model full implementation, industry leadership in sustainable manufacturing.</p>
-                    </div>
-                </div>
-            </div>
+            <div class="relative">
+                <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-tea-300 via-tea-500 to-tea-700 md:-translate-x-px"></div>
 
-            <div style="text-align: center; margin-top: 50px;">
-                <img src="https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/a2d15eea28cc5d76eb46daedb4c6ef1cffd70216.jpg" alt="Team Collaboration" style="max-width: 100%; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.1);">
+                <div class="relative mb-16 gsap-fade-up">
+                    <div class="md:grid md:grid-cols-2 md:gap-16 items-center">
+                        <div class="md:text-right mb-8 md:mb-0 pl-20 md:pl-0">
+                            <div class="inline-block">
+                                <span class="text-tea-500 font-bold text-sm uppercase tracking-widest">Step 01</span>
+                                <h3 class="font-serif text-2xl font-bold text-gray-900 mt-2">Immediate, Calm Engagement</h3>
+                                <p class="text-gray-600 mt-3 leading-relaxed">
+                                    Rather than escalating tension, the manager travelled to the site personally with key departmental heads and asked the farmers to select representatives, converting a chaotic standoff into an orderly dialogue.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="hidden md:block"></div>
+                    </div>
+                    <div class="absolute left-4 md:left-1/2 top-0 md:-translate-x-1/2 w-8 h-8 rounded-full bg-tea-500 border-4 border-white shadow-lg flex items-center justify-center">
+                        <span class="text-white text-xs font-bold">1</span>
+                    </div>
+                </div>
+
+                <div class="relative mb-16 gsap-fade-up">
+                    <div class="md:grid md:grid-cols-2 md:gap-16 items-center">
+                        <div class="hidden md:block"></div>
+                        <div class="pl-20 md:pl-0">
+                            <span class="text-tea-500 font-bold text-sm uppercase tracking-widest">Step 02</span>
+                            <h3 class="font-serif text-2xl font-bold text-gray-900 mt-2">Fact-Finding Before Judgement</h3>
+                            <p class="text-gray-600 mt-3 leading-relaxed">
+                                The manager let each grievance be voiced in full before confronting Peter, ensuring the response was based on evidence rather than assumption.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="absolute left-4 md:left-1/2 top-0 md:-translate-x-1/2 w-8 h-8 rounded-full bg-tea-500 border-4 border-white shadow-lg flex items-center justify-center">
+                        <span class="text-white text-xs font-bold">2</span>
+                    </div>
+                </div>
+
+                <div class="relative mb-16 gsap-fade-up">
+                    <div class="md:grid md:grid-cols-2 md:gap-16 items-center">
+                        <div class="md:text-right mb-8 md:mb-0 pl-20 md:pl-0">
+                            <div class="inline-block">
+                                <span class="text-tea-500 font-bold text-sm uppercase tracking-widest">Step 03</span>
+                                <h3 class="font-serif text-2xl font-bold text-gray-900 mt-2">Direct Confrontation</h3>
+                                <p class="text-gray-600 mt-3 leading-relaxed">
+                                    Peter was questioned in light of the specific, corroborated accounts given by multiple farmers, which led him to admit both his temper and his acceptance of informal payments.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="hidden md:block"></div>
+                    </div>
+                    <div class="absolute left-4 md:left-1/2 top-0 md:-translate-x-1/2 w-8 h-8 rounded-full bg-tea-500 border-4 border-white shadow-lg flex items-center justify-center">
+                        <span class="text-white text-xs font-bold">3</span>
+                    </div>
+                </div>
+
+                <div class="relative mb-16 gsap-fade-up">
+                    <div class="md:grid md:grid-cols-2 md:gap-16 items-center">
+                        <div class="hidden md:block"></div>
+                        <div class="pl-20 md:pl-0">
+                            <span class="text-tea-500 font-bold text-sm uppercase tracking-widest">Step 04</span>
+                            <h3 class="font-serif text-2xl font-bold text-gray-900 mt-2">Application of POLC</h3>
+                            <p class="text-gray-600 mt-3 leading-relaxed">
+                                The manager used Planning, Organising, Staffing, Leading, and Controlling to design a lasting solution rather than a one-off fix.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="absolute left-4 md:left-1/2 top-0 md:-translate-x-1/2 w-8 h-8 rounded-full bg-tea-500 border-4 border-white shadow-lg flex items-center justify-center">
+                        <span class="text-white text-xs font-bold">4</span>
+                    </div>
+                </div>
+
+                <div class="relative gsap-fade-up">
+                    <div class="md:grid md:grid-cols-2 md:gap-16 items-center">
+                        <div class="md:text-right mb-8 md:mb-0 pl-20 md:pl-0">
+                            <div class="inline-block">
+                                <span class="text-tea-500 font-bold text-sm uppercase tracking-widest">Step 05</span>
+                                <h3 class="font-serif text-2xl font-bold text-gray-900 mt-2">Negotiated Resolution</h3>
+                                <p class="text-gray-600 mt-3 leading-relaxed">
+                                    Farmers were given a concrete commitment — Peter's temporary removal pending investigation and retraining — in exchange for resuming tea deliveries immediately, restoring operations within the same day.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="hidden md:block"></div>
+                    </div>
+                    <div class="absolute left-4 md:left-1/2 top-0 md:-translate-x-1/2 w-8 h-8 rounded-full bg-gold-400 border-4 border-white shadow-lg flex items-center justify-center">
+                        <i class="fas fa-check text-white text-xs"></i>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Section 6: Conclusion -->
-    <section class="section conclusion" id="section-5">
-        <div class="content-wrapper">
-            <h2>Building Tomorrow, Today</h2>
-            <p class="conclusion-text">
-                EcoSmart Ltd represents the future of business—where profitability meets responsibility, 
-                where innovation serves the planet, and where management excellence drives sustainable growth. 
-                Through the application of Fayol's timeless principles and modern Triple Bottom Line thinking, 
-                we don't just make school bags; we make a difference.
-            </p>
-            
-            <div style="display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; margin: 40px 0;">
-                <div style="text-align: center;">
-                    <i class="fas fa-seedling" style="font-size: 2.5rem; margin-bottom: 10px; opacity: 0.9;"></i>
-                    <p style="font-size: 0.9rem; opacity: 0.8;">Sustainable</p>
-                </div>
-                <div style="text-align: center;">
-                    <i class="fas fa-chart-line" style="font-size: 2.5rem; margin-bottom: 10px; opacity: 0.9;"></i>
-                    <p style="font-size: 0.9rem; opacity: 0.8;">Profitable</p>
-                </div>
-                <div style="text-align: center;">
-                    <i class="fas fa-users" style="font-size: 2.5rem; margin-bottom: 10px; opacity: 0.9;"></i>
-                    <p style="font-size: 0.9rem; opacity: 0.8;">Responsible</p>
+    <!-- ==================== POLC ==================== -->
+    <section id="polc" class="relative py-24 md:py-32 bg-gradient-to-b from-tea-50 to-white overflow-hidden">
+        <div class="absolute top-20 left-10 w-64 h-64 bg-tea-200 rounded-full blur-3xl opacity-30"></div>
+        <div class="absolute bottom-20 right-10 w-80 h-80 bg-earth-200 rounded-full blur-3xl opacity-30"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 gsap-fade-up">
+                <span class="text-tea-600 text-sm font-semibold uppercase tracking-widest">Management Framework</span>
+                <h2 class="font-serif text-4xl md:text-6xl font-bold text-gray-900 mt-4">The POLC Framework</h2>
+                <p class="text-gray-500 mt-4 max-w-2xl mx-auto">How the General Manager applied the five classical functions of management to resolve the crisis and prevent recurrence.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-12 gsap-fade-up">
+                <button onclick="showPolcTab('planning')" class="polc-tab-btn active px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 border-2 border-tea-500 bg-tea-500 text-white" data-tab="planning">
+                    <i class="fas fa-bullseye mr-2"></i>Planning
+                </button>
+                <button onclick="showPolcTab('organising')" class="polc-tab-btn px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 border-2 border-tea-200 text-tea-700 hover:border-tea-400" data-tab="organising">
+                    <i class="fas fa-sitemap mr-2"></i>Organising
+                </button>
+                <button onclick="showPolcTab('staffing')" class="polc-tab-btn px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 border-2 border-tea-200 text-tea-700 hover:border-tea-400" data-tab="staffing">
+                    <i class="fas fa-user-tie mr-2"></i>Staffing
+                </button>
+                <button onclick="showPolcTab('leading')" class="polc-tab-btn px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 border-2 border-tea-200 text-tea-700 hover:border-tea-400" data-tab="leading">
+                    <i class="fas fa-users mr-2"></i>Leading
+                </button>
+                <button onclick="showPolcTab('controlling')" class="polc-tab-btn px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 border-2 border-tea-200 text-tea-700 hover:border-tea-400" data-tab="controlling">
+                    <i class="fas fa-chart-line mr-2"></i>Controlling
+                </button>
+            </div>
+
+            <!-- Planning -->
+            <div id="polc-planning" class="tab-panel active">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-tea-100 text-tea-700 rounded-full text-sm font-semibold mb-6">
+                            <i class="fas fa-bullseye"></i> Planning
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-gray-900 mb-4">Setting Objectives Before Acting</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            The manager did not react impulsively; he first listened carefully to every complaint raised at the meeting and only then formulated a plan. Planning involves setting objectives and deciding in advance the course of action needed to achieve them.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                                <div class="w-10 h-10 rounded-lg bg-tea-100 flex items-center justify-center flex-shrink-0"><span class="text-tea-600 font-bold">1</span></div>
+                                <div><h4 class="font-semibold text-gray-900">Investigate Peter's Conduct</h4><p class="text-gray-500 text-sm">Formal investigation into all allegations</p></div>
+                            </div>
+                            <div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                                <div class="w-10 h-10 rounded-lg bg-tea-100 flex items-center justify-center flex-shrink-0"><span class="text-tea-600 font-bold">2</span></div>
+                                <div><h4 class="font-semibold text-gray-900">Review Transport Procedures</h4><p class="text-gray-500 text-sm">Improve collection and logistics systems</p></div>
+                            </div>
+                            <div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                                <div class="w-10 h-10 rounded-lg bg-tea-100 flex items-center justify-center flex-shrink-0"><span class="text-tea-600 font-bold">3</span></div>
+                                <div><h4 class="font-semibold text-gray-900">Establish Communication Channels</h4><p class="text-gray-500 text-sm">Better dialogue between drivers and farmers</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2">
+                        <div class="relative">
+                            <img src="https://kimi-web-img.moonshot.cn/img/media.istockphoto.com/9d36e2dac27d86147446641803ea26f4c157e2b9.jpg" alt="Management Planning Meeting" class="rounded-3xl shadow-2xl w-full h-[400px] object-cover">
+                            <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl p-6 shadow-xl max-w-xs">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="w-10 h-10 rounded-full bg-tea-500 flex items-center justify-center"><i class="fas fa-lightbulb text-white"></i></div>
+                                    <span class="font-semibold text-gray-900">Key Principle</span>
+                                </div>
+                                <p class="text-gray-600 text-sm">Planning is a deliberate, information-driven process rather than a snap decision.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <a href="#" class="cta-button" onclick="window.print(); return false;">
-                <i class="fas fa-download" style="margin-right: 10px;"></i>Save Presentation
-            </a>
-            
-            <p style="margin-top: 40px; font-size: 0.9rem; opacity: 0.7;">
-                EcoSmart Ltd - Group Work Presentation 2026
-            </p>
+            <!-- Organising -->
+            <div id="polc-organising" class="tab-panel">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-earth-100 text-earth-700 rounded-full text-sm font-semibold mb-6">
+                            <i class="fas fa-sitemap"></i> Organising
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-gray-900 mb-4">Arranging Resources & Responsibilities</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            The manager divided the response across departments, creating clear lines of accountability rather than leaving the resolution to chance.
+                        </p>
+                        <div class="grid gap-4">
+                            <div class="p-5 bg-gradient-to-r from-earth-50 to-white rounded-xl border border-earth-100">
+                                <div class="flex items-center gap-3 mb-2"><i class="fas fa-user-shield text-earth-600"></i><h4 class="font-semibold text-gray-900">Human Resource Manager</h4></div>
+                                <p class="text-gray-500 text-sm">Formally investigating the complaints against Peter</p>
+                            </div>
+                            <div class="p-5 bg-gradient-to-r from-earth-50 to-white rounded-xl border border-earth-100">
+                                <div class="flex items-center gap-3 mb-2"><i class="fas fa-truck-loading text-earth-600"></i><h4 class="font-semibold text-gray-900">Operations Supervisor</h4></div>
+                                <p class="text-gray-500 text-sm">Reviewing and correcting the transport schedule</p>
+                            </div>
+                            <div class="p-5 bg-gradient-to-r from-earth-50 to-white rounded-xl border border-earth-100">
+                                <div class="flex items-center gap-3 mb-2"><i class="fas fa-clipboard-check text-earth-600"></i><h4 class="font-semibold text-gray-900">Field Officers</h4></div>
+                                <p class="text-gray-500 text-sm">Regular visits to monitor driver conduct going forward</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.alveus.eu/e3bda77c28009ab2c7ce40a83839913cf4a5e8f6.jpg" alt="Tea Processing Factory" class="rounded-3xl shadow-2xl w-full h-[400px] object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staffing -->
+            <div id="polc-staffing" class="tab-panel">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-tea-100 text-tea-700 rounded-full text-sm font-semibold mb-6">
+                            <i class="fas fa-user-tie"></i> Staffing
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-gray-900 mb-4">Right People, Right Roles</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Staffing concerns ensuring the right people, with the right skills and conduct, occupy the right roles. The manager treated staffing as an ongoing safeguard, not just a reaction to one bad incident.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm border-l-4 border-red-400">
+                                <i class="fas fa-user-times text-red-400 text-xl"></i>
+                                <div><h4 class="font-semibold text-gray-900">Peter Temporarily Withdrawn</h4><p class="text-gray-500 text-sm">Removed from tea collection duties pending investigation</p></div>
+                            </div>
+                            <div class="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm border-l-4 border-tea-500">
+                                <i class="fas fa-user-check text-tea-500 text-xl"></i>
+                                <div><h4 class="font-semibold text-gray-900">Experienced Driver Assigned</h4><p class="text-gray-500 text-sm">Strong disciplinary record, immediate route coverage</p></div>
+                            </div>
+                            <div class="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm border-l-4 border-gold-400">
+                                <i class="fas fa-graduation-cap text-gold-400 text-xl"></i>
+                                <div><h4 class="font-semibold text-gray-900">Training Programs Introduced</h4><p class="text-gray-500 text-sm">Customer service, ethics, and conflict-resolution for all drivers</p></div>
+                            </div>
+                            <div class="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm border-l-4 border-tea-600">
+                                <i class="fas fa-search text-tea-600 text-xl"></i>
+                                <div><h4 class="font-semibold text-gray-900">Recruitment Criteria Updated</h4><p class="text-gray-500 text-sm">Communication skills weighted more heavily in future hiring</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2">
+                        <img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/04c2404635d6ef0498aa363450bbafd4f2d0781c.jpg" alt="Tea Factory Workers" class="rounded-3xl shadow-2xl w-full h-[400px] object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leading -->
+            <div id="polc-leading" class="tab-panel">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-earth-100 text-earth-700 rounded-full text-sm font-semibold mb-6">
+                            <i class="fas fa-users"></i> Leading
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-gray-900 mb-4">Guiding & Motivating People</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Leading involves guiding, motivating, and communicating with people to secure their cooperation towards organisational goals. The manager addressed both parties respectfully.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="p-6 bg-gradient-to-br from-tea-50 to-tea-100/50 rounded-2xl border border-tea-200">
+                                <div class="w-12 h-12 rounded-full bg-tea-500 flex items-center justify-center mb-4"><i class="fas fa-user text-white"></i></div>
+                                <h4 class="font-semibold text-gray-900 mb-2">To Peter</h4>
+                                <p class="text-gray-600 text-sm">Reminded that every employee represents the company's values and must treat suppliers with dignity.</p>
+                            </div>
+                            <div class="p-6 bg-gradient-to-br from-earth-50 to-earth-100/50 rounded-2xl border border-earth-200">
+                                <div class="w-12 h-12 rounded-full bg-earth-500 flex items-center justify-center mb-4"><i class="fas fa-users text-white"></i></div>
+                                <h4 class="font-semibold text-gray-900 mb-2">To Farmers</h4>
+                                <p class="text-gray-600 text-sm">Thanked them for airing grievances peacefully. Assured them concerns would be acted upon fairly.</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 p-4 bg-gold-50 rounded-xl border border-gold-200">
+                            <p class="text-gold-700 text-sm font-medium text-center"><i class="fas fa-star mr-2"></i>Balanced, respectful communication was central to de-escalating the conflict and rebuilding goodwill.</p>
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2">
+                        <img src="https://kimi-web-img.moonshot.cn/img/borgenproject.org/5ce42f7fb97b27a8d3c2badc40b6042a1f24c724.jpg" alt="Sustainable Agriculture Kenya" class="rounded-3xl shadow-2xl w-full h-[400px] object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controlling -->
+            <div id="polc-controlling" class="tab-panel">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-tea-100 text-tea-700 rounded-full text-sm font-semibold mb-6">
+                            <i class="fas fa-chart-line"></i> Controlling
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-gray-900 mb-4">Monitoring & Correcting</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Controlling involves setting standards, monitoring performance, and correcting deviations. The manager introduced controls that converted a one-time crisis response into a permanent monitoring system.
+                        </p>
+                        <div class="grid gap-4">
+                            <div class="flex items-center gap-4 p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                                <div class="w-12 h-12 rounded-xl bg-teal-100 flex items-center justify-center flex-shrink-0"><i class="fas fa-file-alt text-teal-600"></i></div>
+                                <div><h4 class="font-semibold text-gray-900">Daily Transport Reports</h4><p class="text-gray-500 text-sm">Every driver submits daily activity reports</p></div>
+                            </div>
+                            <div class="flex items-center gap-4 p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                                <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center flex-shrink-0"><i class="fas fa-eye text-orange-600"></i></div>
+                                <div><h4 class="font-semibold text-gray-900">Unannounced Visits</h4><p class="text-gray-500 text-sm">Supervisory spot-checks at collection centres</p></div>
+                            </div>
+                            <div class="flex items-center gap-4 p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                                <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center flex-shrink-0"><i class="fas fa-phone-alt text-blue-600"></i></div>
+                                <div><h4 class="font-semibold text-gray-900">Direct Complaint Hotline</h4><p class="text-gray-500 text-sm">Farmers can report issues as they arise, not let them accumulate</p></div>
+                            </div>
+                            <div class="flex items-center gap-4 p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                                <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center flex-shrink-0"><i class="fas fa-calendar-check text-purple-600"></i></div>
+                                <div><h4 class="font-semibold text-gray-900">Monthly Performance Reviews</h4><p class="text-gray-500 text-sm">Based on punctuality, professionalism, and farmer feedback</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2">
+                        <img src="https://kimi-web-img.moonshot.cn/img/static.independent.co.uk/a514d8ae360f7e59298f37d57c4493c6e26bfa5b.jpg" alt="Kenyan Tea Farmer" class="rounded-3xl shadow-2xl w-full h-[400px] object-cover">
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
+    <!-- ==================== OUTCOME ==================== -->
+    <section id="outcome" class="relative py-24 md:py-32 bg-tea-900 text-white overflow-hidden grain">
+        <div class="absolute inset-0 opacity-15">
+            <img src="https://kimi-web-img.moonshot.cn/img/debatekenya.com/8c082ffadddc7da64068d0683f4caa318b155413.jpg" 
+                 alt="Sustainable Growth" 
+                 class="w-full h-full object-cover parallax-img">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-tea-900/90 via-tea-900/95 to-tea-900"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 gsap-fade-up">
+                <span class="text-tea-300 text-sm font-semibold uppercase tracking-widest">Results</span>
+                <h2 class="font-serif text-4xl md:text-6xl font-bold mt-4">Expected Outcome</h2>
+                <p class="text-white/60 mt-4 max-w-2xl mx-auto text-lg">From crisis to transformation — the lasting impact of sound management.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="glass-dark rounded-2xl p-8 text-center gsap-fade-up" style="transition-delay: 0.1s">
+                    <div class="w-16 h-16 rounded-full bg-tea-500/30 flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-bolt text-tea-300 text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3">Immediate Normalisation</h3>
+                    <p class="text-white/70 text-sm leading-relaxed">
+                        After the new driver's arrival, farmers resumed loading immediately. Hundreds of bags were picked up and taken to the factory before fresh leaf losses occurred during the high-demand season.
+                    </p>
+                </div>
+
+                <div class="glass-dark rounded-2xl p-8 text-center gsap-fade-up" style="transition-delay: 0.2s">
+                    <div class="w-16 h-16 rounded-full bg-gold-400/30 flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-handshake text-gold-400 text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3">Improved Relationships</h3>
+                    <p class="text-white/70 text-sm leading-relaxed">
+                        Significant improvement in driver-farmer relationships. Fewer complaints, less tea loss due to carelessness, and better collection efficiency across the board.
+                    </p>
+                </div>
+
+                <div class="glass-dark rounded-2xl p-8 text-center gsap-fade-up" style="transition-delay: 0.3s">
+                    <div class="w-16 h-16 rounded-full bg-earth-400/30 flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-user-check text-earth-300 text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3">Peter's Rehabilitation</h3>
+                    <p class="text-white/70 text-sm leading-relaxed">
+                        Peter underwent disciplinary counselling and customer service training before returning to work under enhanced supervision, benefiting from an attitude change that restored lost trust.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quote -->
+            <div class="relative max-w-4xl mx-auto gsap-fade-up">
+                <div class="absolute -top-8 left-0 text-tea-300/20 font-serif text-8xl">"</div>
+                <div class="glass-dark rounded-3xl p-10 md:p-16 relative">
+                    <p class="font-serif text-2xl md:text-3xl text-white leading-relaxed text-center italic">
+                        The way a company does business, its products and its pricing, can be all good; but the actions of one employee on the front line can ruin years of relationships.
+                    </p>
+                    <div class="mt-8 flex items-center justify-center gap-3">
+                        <div class="w-10 h-px bg-tea-400"></div>
+                        <span class="text-tea-300 text-sm font-medium uppercase tracking-widest">Core Lesson</span>
+                        <div class="w-10 h-px bg-tea-400"></div>
+                    </div>
+                </div>
+                <div class="absolute -bottom-4 right-8 text-tea-300/20 font-serif text-8xl rotate-180">"</div>
+            </div>
+
+            <!-- Key Takeaways -->
+            <div class="mt-20 grid md:grid-cols-2 lg:grid-cols-4 gap-6 gsap-fade-up">
+                <div class="glass-dark rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold text-tea-300 mb-2">5</div>
+                    <p class="text-white/60 text-sm">Management Functions Applied</p>
+                </div>
+                <div class="glass-dark rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold text-gold-400 mb-2">400+</div>
+                    <p class="text-white/60 text-sm">Farmers Affected & Reconciled</p>
+                </div>
+                <div class="glass-dark rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold text-tea-300 mb-2">1</div>
+                    <p class="text-white/60 text-sm">Day to Restore Operations</p>
+                </div>
+                <div class="glass-dark rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold text-earth-300 mb-2">0</div>
+                    <p class="text-white/60 text-sm">Similar Incidents Since</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-tea-950 text-white py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-tea-400 to-tea-600 flex items-center justify-center">
+                            <i class="fas fa-leaf text-white text-sm"></i>
+                        </div>
+                        <span class="font-serif text-xl font-bold">Sunrise Tea</span>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed">
+                        A Principles of Management case study demonstrating the application of the POLC framework in real-world conflict resolution.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Case Sections</h4>
+                    <ul class="space-y-2 text-white/50 text-sm">
+                        <li><a href="#intro" class="hover:text-tea-300 transition-colors">Introduction</a></li>
+                        <li><a href="#scenario" class="hover:text-tea-300 transition-colors">The Scenario</a></li>
+                        <li><a href="#analysis" class="hover:text-tea-300 transition-colors">Five Ws Analysis</a></li>
+                        <li><a href="#how" class="hover:text-tea-300 transition-colors">Resolution Steps</a></li>
+                        <li><a href="#polc" class="hover:text-tea-300 transition-colors">POLC Framework</a></li>
+                        <li><a href="#outcome" class="hover:text-tea-300 transition-colors">Expected Outcome</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Group Members</h4>
+                    <div class="grid grid-cols-2 gap-2 text-white/50 text-xs">
+                        <span>Mark Kigen Yego</span>
+                        <span>Nkunda Rwanika Auxence</span>
+                        <span>Mark Karanja Murira</span>
+                        <span>Nembe Emmanuel Obora</span>
+                        <span>Kabelo Ogolla</span>
+                        <span>Gladys Gikonyo</span>
+                        <span>Burhanuddin Yusuf Ezzi</span>
+                        <span>Emmanuel Kimemia</span>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-white/10 text-center">
+                <p class="text-white/30 text-sm">Principles of Management — Group Work Presentation 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
     <script>
-        // Particle Animation
-        function createParticles() {
-            const container = document.getElementById('particles');
-            for (let i = 0; i < 20; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.animationDelay = Math.random() * 15 + 's';
-                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
-                container.appendChild(particle);
+        // Register GSAP plugins
+        gsap.registerPlugin(ScrollTrigger);
+
+        // ===== HERO ANIMATIONS =====
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+
+            tl.to('.hero-char', {
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                stagger: 0.15,
+                ease: 'power4.out',
+                from: { y: 100, opacity: 0 }
+            })
+            .to('.hero-subtitle', {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: 'power3.out'
+            }, '-=0.5')
+            .to('.hero-cta', {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: 'power3.out'
+            }, '-=0.5')
+            .to('.hero-members', {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: 'power3.out'
+            }, '-=0.5');
+
+            // Reveal intro image
+            setTimeout(() => {
+                document.getElementById('intro-img').classList.add('revealed');
+            }, 500);
+        });
+
+        // ===== PARALLAX EFFECT =====
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.parallax-img');
+            parallaxElements.forEach(el => {
+                const speed = 0.5;
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // ===== NAVIGATION SHOW/HIDE =====
+        let lastScroll = 0;
+        const nav = document.getElementById('main-nav');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                nav.classList.remove('opacity-0', '-translate-y-full');
+                nav.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                nav.classList.add('opacity-0', '-translate-y-full');
+                nav.classList.remove('opacity-100', 'translate-y-0');
             }
-        }
-        createParticles();
 
-        // Section Navigation
-        let currentSection = 0;
-        const sections = document.querySelectorAll('.section');
-        const dots = document.querySelectorAll('.nav-dot');
-        const progressBar = document.getElementById('progressBar');
+            lastScroll = currentScroll;
+        });
 
-        function scrollToSection(index) {
-            sections[index].scrollIntoView({ behavior: 'smooth' });
-        }
+        // ===== SCROLL PROGRESS RING =====
+        const progressCircle = document.getElementById('progress-circle');
+        const progressText = document.getElementById('progress-text');
+        const circumference = 2 * Math.PI * 26;
 
-        function updateActiveSection() {
-            const scrollPosition = window.scrollY + window.innerHeight / 2;
-            
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = scrollTop / docHeight;
+            const offset = circumference - (scrollPercent * circumference);
+
+            progressCircle.style.strokeDashoffset = offset;
+            progressText.textContent = Math.round(scrollPercent * 100) + '%';
+        });
+
+        // ===== SECTION INDICATORS =====
+        const sections = document.querySelectorAll('section[id]');
+        const indicators = document.querySelectorAll('.section-indicator');
+
+        window.addEventListener('scroll', () => {
+            let current = 0;
             sections.forEach((section, index) => {
                 const sectionTop = section.offsetTop;
-                const sectionBottom = sectionTop + section.offsetHeight;
-                
-                if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
-                    if (currentSection !== index) {
-                        currentSection = index;
-                        
-                        // Update dots
-                        dots.forEach((dot, i) => {
-                            dot.classList.toggle('active', i === index);
-                        });
-                        
-                        // Update progress bar
-                        const progress = ((index + 1) / sections.length) * 100;
-                        progressBar.style.width = progress + '%';
-                        
-                        // Trigger animations
-                        section.classList.add('active');
-                        
-                        // Animate stats if in Fayol section
-                        if (section.id === 'section-2') {
-                            animateStats();
-                        }
-                    }
+                if (window.pageYOffset >= sectionTop - 300) {
+                    current = index;
+                }
+            });
+
+            indicators.forEach((ind, index) => {
+                if (index === current) {
+                    ind.classList.add('active');
+                } else {
+                    ind.classList.remove('active');
+                }
+            });
+        });
+
+        // ===== GSAP SCROLL TRIGGER ANIMATIONS =====
+        // Fade up elements
+        gsap.utils.toArray('.gsap-fade-up').forEach(el => {
+            gsap.from(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                ease: 'power3.out'
+            });
+        });
+
+        // Fade left elements
+        gsap.utils.toArray('.gsap-fade-left').forEach(el => {
+            gsap.from(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                },
+                x: -50,
+                opacity: 0,
+                duration: 0.8,
+                ease: 'power3.out'
+            });
+        });
+
+        // Fade right elements
+        gsap.utils.toArray('.gsap-fade-right').forEach(el => {
+            gsap.from(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                },
+                x: 50,
+                opacity: 0,
+                duration: 0.8,
+                ease: 'power3.out'
+            });
+        });
+
+        // Scale elements
+        gsap.utils.toArray('.gsap-scale').forEach((el, i) => {
+            gsap.from(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                },
+                scale: 0.9,
+                opacity: 0,
+                duration: 0.6,
+                delay: i * 0.1,
+                ease: 'power3.out'
+            });
+        });
+
+        // ===== POLC TAB SWITCHING =====
+        function showPolcTab(tabName) {
+            // Hide all panels
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+
+            // Show selected panel
+            document.getElementById('polc-' + tabName).classList.add('active');
+
+            // Update buttons
+            document.querySelectorAll('.polc-tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.add('active', 'bg-tea-500', 'text-white', 'border-tea-500');
+                    btn.classList.remove('text-tea-700', 'border-tea-200');
+                } else {
+                    btn.classList.remove('active', 'bg-tea-500', 'text-white', 'border-tea-500');
+                    btn.classList.add('text-tea-700', 'border-tea-200');
                 }
             });
         }
 
-        window.addEventListener('scroll', updateActiveSection);
-        
-        // Initial check
-        updateActiveSection();
+        // ===== 3D TILT CARDS =====
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
 
-        // Tab Functionality
-        function showTab(tabName) {
-            // Hide all tabs
-            document.querySelectorAll('.tab-content').forEach(tab => {
-                tab.classList.remove('active');
+                card.querySelector('.tilt-card-inner').style.transform = 
+                    `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
             });
-            
-            // Remove active class from buttons
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('active');
+
+            card.addEventListener('mouseleave', () => {
+                card.querySelector('.tilt-card-inner').style.transform = 
+                    'perspective(1000px) rotateX(0) rotateY(0)';
             });
-            
-            // Show selected tab
-            document.getElementById(tabName).classList.add('active');
-            
-            // Add active class to clicked button
-            event.target.classList.add('active');
-        }
-
-        // Principle Card Toggle
-        function togglePrinciple(card) {
-            const application = card.querySelector('.principle-application');
-            application.style.display = application.style.display === 'none' ? 'block' : 'none';
-        }
-
-        // Stats Counter Animation
-        let statsAnimated = false;
-        function animateStats() {
-            if (statsAnimated) return;
-            statsAnimated = true;
-            
-            const counters = document.querySelectorAll('.stat-number');
-            counters.forEach(counter => {
-                const target = parseInt(counter.getAttribute('data-target'));
-                const duration = 2000;
-                const step = target / (duration / 16);
-                let current = 0;
-                
-                const timer = setInterval(() => {
-                    current += step;
-                    if (current >= target) {
-                        counter.textContent = target;
-                        clearInterval(timer);
-                    } else {
-                        counter.textContent = Math.floor(current);
-                    }
-                }, 16);
-            });
-        }
-
-        // Keyboard Navigation
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowDown' && currentSection < sections.length - 1) {
-                scrollToSection(currentSection + 1);
-            } else if (e.key === 'ArrowUp' && currentSection > 0) {
-                scrollToSection(currentSection - 1);
-            }
         });
 
-        // Smooth reveal on load
-        window.addEventListener('load', () => {
-            sections[0].classList.add('active');
+        // ===== FLOATING LEAVES =====
+        function createLeaf() {
+            const leaf = document.createElement('div');
+            leaf.className = 'leaf';
+            leaf.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(124,179,66,0.4)" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v12M8 10l4-4 4 4"/></svg>';
+            leaf.style.left = Math.random() * 100 + '%';
+            leaf.style.animation = `leafFall ${8 + Math.random() * 6}s linear`;
+            document.getElementById('leaf-container').appendChild(leaf);
+
+            setTimeout(() => leaf.remove(), 14000);
+        }
+
+        setInterval(createLeaf, 2000);
+
+        // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== MAGNETIC BUTTONS =====
+        document.querySelectorAll('.ripple').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0)';
+            });
         });
     </script>
 </body>
